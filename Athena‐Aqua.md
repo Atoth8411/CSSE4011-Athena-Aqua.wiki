@@ -15,7 +15,7 @@ System monitors a restricted indoor zone, detecting and localizing unauthorized 
 ### Inference Node (Jetson BOXER-8251AI)
 - Receives and processes video stream from ESP32-CAM
 - Detects and classifies individuals (authorized vs unauthorized)
-- Sends servo control commands to turret via BLE **this will require a BlueTooth dongle
+- Sends servo control commands to turret via BLE **this will require a BlueTooth dongle**
 - Forwards detection events to base node
 
 ### Base Node (M5-Core2)
