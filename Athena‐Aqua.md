@@ -18,7 +18,7 @@ System monitors a restricted indoor zone, detecting and localizing unauthorized 
 - Sends servo control commands to turret via BLE
 - Forwards detection events to base node
 
-### Base Node (nRF52840-DK)
+### Base Node (M5-Core2)
 - Receives telemetry from the turret node
 - Computes target localization in polar coordinates (r, θ)
 - Generates and signs blockchain event logs
@@ -37,9 +37,18 @@ System monitors a restricted indoor zone, detecting and localizing unauthorized 
 
 ### System Integration
 
+The system integrates multiple embedded nodes, each performing a specialized function within a real-time human detection and localization pipeline. The nodes are connected through a combination of Wi-Fi, BLE, UART, and MQTT/WebSocket protocols to form a cohesive, responsive IoT system.
+
+The **ESP32-CAM** and ultrasonic sensor are mounted on a servo-controlled rotating turret. The **nRF52840-DK** on the turret controls servo motion and captures distance readings. This acts as the local control and telemetry hub. The ESP32-CAM streams MJPEG video over Wi-Fi to the **Jetson BOXER-8251AI**, which performs real-time detection and classification(e.g., OpenCV, Pytorch, ResNet models).
+
+Upon detecting an unauthorized individual, the Jetson sends BLE commands to the turret node. The BLE packets will have information to correct servo angle to track the target. In another thread, the turret logs the current angle and ultrasonic distance and transmits this telemetry to the **base node**.
+
+The base node calculates the (r, θ) position of the detected individual, logs this data immutably via a blockchain transaction, and forwards it to the **PC** via UART. The PC visualizes real-time system data using a Python or Grafana-based dashboard and stores the event history.
+
+
 ### Wireless Network
 
-### 🔗 Communication Summary
+###  Communication Summary
 
 | Source        | Destination             | Medium          | Purpose                                                |
 |---------------|--------------------------|------------------|--------------------------------------------------------|
@@ -57,5 +66,5 @@ System monitors a restricted indoor zone, detecting and localizing unauthorized 
 | 1. Real-time Person Detection               | Achieve ≥90% accuracy in classifying individuals as authorized or unauthorized in live video     |
 | 2. Servo-Based Target Tracking              | Servo rotates to within ±15° of the detected target’s angle based on vision and BLE commands     |
 | 3. Localization via Distance + Angle        | Compute target position (r, θ) with error ≤ ±20 cm in distance and ±15° in angle                 |
-| 4. Live Dashboard Visualization             | Display detection events and target location on dashboard within ≤500 ms of occurrence           |
+| 4. Live Dashboard Visualization             | Display detection events and target location on dashboard within ≤1 s of occurrence           |
 | 5. Blockchain Event Logging                 | Log 100% of unauthorized detections as immutable blockchain transactions without data loss       |
