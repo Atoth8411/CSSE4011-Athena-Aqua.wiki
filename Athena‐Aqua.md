@@ -5,6 +5,32 @@ System monitors a restricted indoor zone, detecting and localizing unauthorized 
 
 ## System overview
 
+### Sensor Turret Node (ESP32-CAM + nRF52840-DK)
+- Captures live MJPEG video using ESP32-CAM
+- Measures distance with ultrasonic sensor
+- Rotates using servo motor (controlled by nRF52840)
+- Receives tracking commands via BLE from Jetson
+- Sends telemetry (servo angle + distance) to base node
+
+### Inference Node (Jetson BOXER-8251AI)
+- Receives and processes video stream from ESP32-CAM
+- Detects and classifies individuals (authorized vs unauthorized)
+- Sends servo control commands to turret via BLE
+- Forwards detection events to base node
+
+### Base Node (nRF52840-DK)
+- Receives telemetry from the turret node
+- Computes target localization in polar coordinates (r, θ)
+- Generates and signs blockchain event logs
+- Sends data to PC over UART for storage and visualization
+
+### Dashboard Node (PC)
+- Acts as a Wi-Fi access point or uses USB Wi-Fi dongle
+- Hosts real-time dashboard (e.g., Python + Grafana)
+- Displays target location and event history
+- Stores blockchain transactions for auditability
+
+
 ### Project Block diagram
 
 ### DIKW Pyramid Abstraction
@@ -12,5 +38,24 @@ System monitors a restricted indoor zone, detecting and localizing unauthorized 
 ### System Integration
 
 ### Wireless Network
+
+### 🔗 Communication Summary
+
+| Source        | Destination             | Medium          | Purpose                                                |
+|---------------|--------------------------|------------------|--------------------------------------------------------|
+| ESP32-CAM     | Jetson BOXER-8251AI      | Wi-Fi (HTTP)     | MJPEG video stream for real-time person detection      |
+| Jetson        | Turret Node (nRF52840-DK)| BLE              | Send servo angle commands to track unauthorized target |
+| Turret Node   | Base Node (nRF52840-DK)  | BLE              | Transmit servo angle and ultrasonic distance           |
+| Base Node     | PC                       | UART             | Send localized coordinates and blockchain event data   |
+| BASE NODE/PC   | Dashboard (UI)           | MQTT / WebSocket | Display live localization and log detection events     |
+
 ---
 ## Deliverables and Key Performance Indicators
+
+| Deliverable                                | Key Performance Indicator (KPI)                                                                 |
+|--------------------------------------------|--------------------------------------------------------------------------------------------------|
+| 1. Real-time Person Detection               | Achieve ≥90% accuracy in classifying individuals as authorized or unauthorized in live video     |
+| 2. Servo-Based Target Tracking              | Servo rotates to within ±15° of the detected target’s angle based on vision and BLE commands     |
+| 3. Localization via Distance + Angle        | Compute target position (r, θ) with error ≤ ±20 cm in distance and ±15° in angle                 |
+| 4. Live Dashboard Visualization             | Display detection events and target location on dashboard within ≤500 ms of occurrence           |
+| 5. Blockchain Event Logging                 | Log 100% of unauthorized detections as immutable blockchain transactions without data loss       |
