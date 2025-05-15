@@ -3,6 +3,10 @@
 ![](images/Block-Diagram.png "Block Diagram")
 ![](images/Base-Sensor-GATT.png "Base-Sensor-GATT")
 ![](images/CAM-Jetson-MJPEG.png "CAM-Jetson-MJPEG")
+![](images/Jetson-Sensor-GATT.png "JETSON Sensor GATT")
+![](images/Pyramid.png "Pyramid")
+![](images/Side-View.png "SideView")
+![](images/Top-View.png "Top View")
 
 ---
 ## Project Description
