@@ -68,7 +68,7 @@ The base node calculates the (r, θ) position of the detected individual, logs t
 | Jetson        | Turret Node (nRF52840-DK)| BLE GATT         | Send servo angle commands to track unauthorized target |
 | Turret Node   | Base Node (nRF52840-DK)  | BLE GATT         | Transmit servo angle and ultrasonic distance           |
 | Base Node     | PC                       | UART             | Send localized coordinates and blockchain event data   |
-| BASE NODE/PC   | Dashboard (UI)           | MQTT / WebSocket | Display live localization and log detection events     |
+| BASE NODE/PC   | Dashboard (UI)           | HTTPS  | Display live localization and log detection events     |
 
 The images are transferred to the Jetson through MJPEG streaming through wifi https which then is received by the Jetson, by routing it through the pc given the Jetson's lack of wifi cababilities. The message protocol diagram for this communcation can be seen below.
 ![](images/CAM-Jetson-MJPEG.png "CAM-Jetson-MJPEG")
