@@ -1,22 +1,20 @@
 # Project Overview
 
-![](images/Block-Diagram.png "Block Diagram")
 ![](images/Base-Sensor-GATT.png "Base-Sensor-GATT")
-![](images/CAM-Jetson-MJPEG.png "CAM-Jetson-MJPEG")
 ![](images/Jetson-Sensor-GATT.png "JETSON Sensor GATT")
-![](images/Pyramid.png "Pyramid")
 ![](images/Side-View.png "SideView")
 ![](images/Top-View.png "Top View")
 
 ---
 ## Project Description
-System monitors a restricted indoor zone, detecting and localizing unauthorized human presence using an embedded AI camera system. A servo-controlled ESP32-CAM scans the space and ultrasonic sensor provides distance data within a specified radius. When an unauthorized person is detected, their location is logged, and a blockchain-based transaction records the event immutably for auditing and trust.
+System monitors a restricted zone, detecting and localizing unauthorized human presence using an embedded AI camera system. A servo-controlled ESP32-CAM scans the space and ultrasonic sensor provides distance data within a specified radius. When an unauthorized person is detected, their location is logged, and a blockchain-based transaction records the event immutably for auditing and trust.
 
-## Team Member Responsability
+## Team Member Responsibility
 
 **Jayden Maynard**:
 
-**Atilla Toth**:
+**Attila Toth**:
+Attila is responsible for the implementation of all communication protocols that is used within the project between embedded devices.  This includes the Wi-Fi streaming from the camera board of ESP32 cam to the jetson NX Xavier, and all BLE GATT communication to transmitting the distance and angle. The BLE GATT will include communication of polar position to the base node to show on the dashboard, and communication from the jetson to update the angle on the sensor node. Additional responsibilities also include all calculation required to get the change in angle from the position difference of the detection in the image frame, and implementation of methods to control the device through console commands (e.g. start and stop detection).
 
 **Newton Long**:
 
@@ -49,8 +47,10 @@ System monitors a restricted indoor zone, detecting and localizing unauthorized 
 
 
 ### Project Block diagram
+![](images/Block-Diagram.png "Block Diagram")
 
 ### DIKW Pyramid Abstraction
+![](images/Pyramid.png "Pyramid")
 
 ### System Integration
 
@@ -70,10 +70,13 @@ The base node calculates the (r, θ) position of the detected individual, logs t
 | Source        | Destination             | Medium          | Purpose                                                |
 |---------------|--------------------------|------------------|--------------------------------------------------------|
 | ESP32-CAM     | Jetson BOXER-8251AI      | Wi-Fi (HTTP)     | MJPEG video stream for real-time person detection      |
-| Jetson        | Turret Node (nRF52840-DK)| BLE              | Send servo angle commands to track unauthorized target |
-| Turret Node   | Base Node (nRF52840-DK)  | BLE              | Transmit servo angle and ultrasonic distance           |
+| Jetson        | Turret Node (nRF52840-DK)| BLE GATT         | Send servo angle commands to track unauthorized target |
+| Turret Node   | Base Node (nRF52840-DK)  | BLE GATT         | Transmit servo angle and ultrasonic distance           |
 | Base Node     | PC                       | UART             | Send localized coordinates and blockchain event data   |
 | BASE NODE/PC   | Dashboard (UI)           | MQTT / WebSocket | Display live localization and log detection events     |
+
+The images are transferred to the Jetson through MJPEG streaming through wifi https which then is received by the Jetson, by routing it through the pc given the Jetson's lack of wifi cababilities. The message protocol diagram for this communcation can be seen below.
+![](images/CAM-Jetson-MJPEG.png "CAM-Jetson-MJPEG")
 
 ---
 ## Deliverables and Key Performance Indicators
