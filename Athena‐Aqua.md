@@ -1,10 +1,5 @@
 # Project Overview
 
-![](images/Base-Sensor-GATT.png "Base-Sensor-GATT")
-![](images/Jetson-Sensor-GATT.png "JETSON Sensor GATT")
-![](images/Side-View.png "SideView")
-![](images/Top-View.png "Top View")
-
 ---
 ## Project Description
 System monitors a restricted zone, detecting and localizing unauthorized human presence using an embedded AI camera system. A servo-controlled ESP32-CAM scans the space and ultrasonic sensor provides distance data within a specified radius. When an unauthorized person is detected, their location is logged, and a blockchain-based transaction records the event immutably for auditing and trust.
@@ -78,6 +73,10 @@ The base node calculates the (r, θ) position of the detected individual, logs t
 The images are transferred to the Jetson through MJPEG streaming through wifi https which then is received by the Jetson, by routing it through the pc given the Jetson's lack of wifi cababilities. The message protocol diagram for this communcation can be seen below.
 ![](images/CAM-Jetson-MJPEG.png "CAM-Jetson-MJPEG")
 
+The angle of the servo and its update and the distance measurements are transferred through BLE GATT, with the server being the nrf52840-dk, while the Jetson and M5-Core2 serving as clients. the Jetson only sends to new angle to turn the servo too, while the nrf52840-dk sends the current angle and distance measurement to the M5-Core2. The message protocol diagrams for both parts of this network can be seen below.  
+![](images/Base-Sensor-GATT.png "Base-Sensor-GATT")
+![](images/Jetson-Sensor-GATT.png "JETSON Sensor GATT")
+
 ---
 ## Deliverables and Key Performance Indicators
 
@@ -88,3 +87,7 @@ The images are transferred to the Jetson through MJPEG streaming through wifi ht
 | 3. Localization via Distance + Angle        | Compute target position (r, θ) with error ≤ ±20 cm in distance and ±15° in angle                 |
 | 4. Live Dashboard Visualization             | Display detection events and target location on dashboard within ≤1 s of occurrence           |
 | 5. Blockchain Event Logging                 | Log 100% of unauthorized detections as immutable blockchain transactions without data loss       |
+
+## Appendix: Diagrams of System setup top and side view
+![](images/Side-View.png "SideView")
+![](images/Top-View.png "Top View")
