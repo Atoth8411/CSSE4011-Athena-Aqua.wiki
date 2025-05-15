@@ -1,6 +1,8 @@
 # Project Overview
 
 ![](images/Block-Diagram.png "Block Diagram")
+![](images/Base-Sensor-GATT.png "Base-Sensor-GATT")
+![](images/CAM-Jetson-MJPEG.png "CAM-Jetson-MJPEG")
 
 ---
 ## Project Description
