@@ -5,11 +5,11 @@ System monitors a restricted indoor zone, detecting and localizing unauthorized 
 
 ## Team Member Responsability
 
-** Jayden Maynard **:
+**Jayden Maynard**:
 
-** Atilla Toth **:
+**Atilla Toth**:
 
-** Newton Long **:
+**Newton Long**:
 
 ## System overview
 
