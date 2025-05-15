@@ -1,4 +1,7 @@
 # Project Overview
+
+![](/images/Block-Diagram.png "Block Diagram")
+
 ---
 ## Project Description
 System monitors a restricted indoor zone, detecting and localizing unauthorized human presence using an embedded AI camera system. A servo-controlled ESP32-CAM scans the space and ultrasonic sensor provides distance data within a specified radius. When an unauthorized person is detected, their location is logged, and a blockchain-based transaction records the event immutably for auditing and trust.
