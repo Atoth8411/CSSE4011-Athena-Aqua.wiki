@@ -1,6 +1,6 @@
 # Project Overview
 
-![](/images/Block-Diagram.png "Block Diagram")
+![](images/Block-Diagram.png "Block Diagram")
 
 ---
 ## Project Description
