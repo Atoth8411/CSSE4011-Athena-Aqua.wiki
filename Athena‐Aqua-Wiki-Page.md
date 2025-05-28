@@ -35,10 +35,10 @@ Attila is responsible for the implementation of all communication protocols that
 - Sends data to PC over UART for storage and visualization
 
 ### Dashboard Node (PC)
-- Acts as a Wi-Fi access point or uses USB Wi-Fi dongle
-- Hosts real-time dashboard (e.g., Python + Grafana)
+- Acts as a Wi-Fi access point
+- Hosts real-time dashboard (Python GUI)
 - Displays target location and event history
-- Stores blockchain transactions for auditability
+- Stores on blockchain (tamper-proof logging)
 
 
 ### Project Block diagram
